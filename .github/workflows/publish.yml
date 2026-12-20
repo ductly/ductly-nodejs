@@ -39,7 +39,7 @@ jobs:
       - name: Publish
         run: |
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then
-            npm publish --tag next
+            npm publish --provenance --tag next
           else
-            npm publish
+            npm publish --provenance
           fi
