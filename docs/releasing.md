@@ -3,11 +3,13 @@
 Releases are published to npm by `.github/workflows/publish.yml` when a GitHub
 Release is published.
 
-1. Bump the version: `npm version <patch|minor|major|prerelease> --no-git-tag-version`,
-   and update `VERSION` in `src/index.ts` to match.
-2. Merge that change to `main`.
-3. Create a GitHub Release with tag `v<version>` (for example `v0.1.0`). The
-   workflow checks that the tag matches `package.json`.
+1. In the Ductly monorepo, tag `ductly-node-v<version>` and let it publish the
+   `@ductly/native-*` packages at that version.
+2. Here, `npm run set-version <version>` (sets the version and `VERSION`),
+   `npm install`, update `CHANGELOG.md`, and merge to `main`.
+3. Create a GitHub Release with tag `v<version>`. The workflow checks that the
+   tag matches `package.json`, pins every native package at that version and
+   checks that each is on npm before publishing.
 4. Versions with a prerelease suffix (for example `v0.2.0-beta.1`) are published
    under the `next` dist-tag. All others go to `latest`.
 

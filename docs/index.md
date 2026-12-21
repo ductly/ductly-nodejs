@@ -1,6 +1,7 @@
 # Ductly Node.js SDK
 
-The official Node.js SDK for [Ductly](https://ductly.io).
+The official Node.js SDK for [Ductly](https://ductly.io): serve a local app on
+a public HTTPS URL from inside your Node process.
 
 ```bash
 npm install ductly
@@ -18,7 +19,7 @@ and may change between minor releases.
 ## Next steps
 
 - [Install the SDK](guide/installation.md) and pick a module format.
-- [Quickstart](guide/quickstart.md): check that it works.
+- [Quickstart](guide/quickstart.md): sign in and put a server online.
 - [API reference](reference/api/index.md): everything the package exports.
 
 ```{toctree}
@@ -34,8 +35,10 @@ guide/quickstart
 :caption: Reference
 :hidden:
 :maxdepth: 2
+:glob:
 
 reference/api/index
+reference/api/*/*
 ```
 
 ```{toctree}

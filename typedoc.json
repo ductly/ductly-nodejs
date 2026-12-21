@@ -9,7 +9,7 @@
     "typedoc-plugin-markdown"
   ],
   "name": "API reference",
-  "outputFileStrategy": "modules",
+  "outputFileStrategy": "members",
   "readme": "none",
   "entryFileName": "index",
   "hidePageHeader": true,
