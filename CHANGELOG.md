@@ -20,4 +20,5 @@ All notable changes to this project are documented here. The format follows
 - The native core and CLI ship per platform as `@ductly/native-<platform>`
   optional dependencies, built in the Ductly monorepo: macOS arm64/x64, Linux
   x64/arm64 (glibc and musl), Windows x64.
-- `npm run set-version <version>` for releases.
+- `npm run set-version <version>` for releases; the native packages are
+  pinned at the release version when publishing.

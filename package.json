@@ -54,20 +54,12 @@
     "test": "vitest run",
     "lint:package": "publint && attw --pack . --profile node16",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "set-version": "node scripts/set-version.mjs"
+    "set-version": "node scripts/set-version.mjs",
+    "pin-native": "node scripts/pin-native.mjs"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
-  },
-  "optionalDependencies": {
-    "@ductly/native-darwin-arm64": "0.1.0",
-    "@ductly/native-darwin-x64": "0.1.0",
-    "@ductly/native-linux-arm64-gnu": "0.1.0",
-    "@ductly/native-linux-arm64-musl": "0.1.0",
-    "@ductly/native-linux-x64-gnu": "0.1.0",
-    "@ductly/native-linux-x64-musl": "0.1.0",
-    "@ductly/native-win32-x64-msvc": "0.1.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",

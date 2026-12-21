@@ -127,9 +127,10 @@ npx ductly -- npm run dev    # runs the command and exposes the port it opens
 
 `ductly` is this repository's TypeScript. The tunnel itself is a native
 Node-API addon, closed source, built in the Ductly monorepo and published per
-platform as `@ductly/native-<platform>` together with the CLI. `ductly` pins
-each one as an optional dependency, and npm installs only the one for your
-platform: macOS (arm64, x64), Linux (x64, arm64; glibc 2.28+ or musl/Alpine)
+platform as `@ductly/native-<platform>` together with the CLI. The published
+`ductly` pins each one, at its own version, as an optional dependency (added
+at publish time by `scripts/pin-native.mjs`), and npm installs only the one
+for your platform: macOS (arm64, x64), Linux (x64, arm64; glibc 2.28+ or musl/Alpine)
 and Windows (x64).
 
 If you install with `--omit=optional`, or copy `node_modules` or a lockfile
@@ -159,10 +160,11 @@ Release is published.
 
 1. In the Ductly monorepo, tag `ductly-node-v<version>` and let it publish the
    `@ductly/native-*` packages at that version.
-2. Here, `npm run set-version <version>` (sets the version, the native pins
-   and `VERSION`), `npm install`, update `CHANGELOG.md`, and merge to `main`.
+2. Here, `npm run set-version <version>` (sets the version and `VERSION`),
+   `npm install`, update `CHANGELOG.md`, and merge to `main`.
 3. Create a GitHub Release with tag `v<version>`. The workflow checks that the
-   tag matches `package.json` and that every pinned native package is on npm.
+   tag matches `package.json`, pins every native package at that version and
+   checks that each is on npm before publishing.
 4. Versions with a prerelease suffix (e.g. `v0.2.0-beta.1`) are published
    under the `next` dist-tag. All others go to `latest`.
 

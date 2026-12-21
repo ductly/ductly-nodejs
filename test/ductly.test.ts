@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { once, on } from "node:events";
 import { createServer } from "node:http";
 import { Writable } from "node:stream";
@@ -23,9 +24,13 @@ afterEach(() => {
 });
 
 describe("package", () => {
-  it("VERSION and the native pins match package.json", () => {
+  it("exports a VERSION matching package.json", () => {
     expect(ductly.VERSION).toBe(pkg.version);
-    const pins = pkg.optionalDependencies as Record<string, string>;
+  });
+
+  it("pins every native package at this version when publishing", () => {
+    const out = execFileSync(process.execPath, ["scripts/pin-native.mjs", "--print"], { encoding: "utf8" });
+    const pins = JSON.parse(out) as Record<string, string>;
     expect(Object.keys(pins).sort()).toEqual(NATIVE_PLATFORMS.map((k) => nativePackageName(k)).sort());
     for (const v of Object.values(pins)) expect(v).toBe(pkg.version);
   });
