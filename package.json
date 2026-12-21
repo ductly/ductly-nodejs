@@ -1,7 +1,7 @@
 {
   "name": "ductly",
-  "version": "0.0.0",
-  "description": "Official Node.js SDK for Ductly",
+  "version": "0.1.0",
+  "description": "Serve a local app on a public HTTPS URL with Ductly, from Node.js",
   "license": "MIT",
   "author": "Ductly.io",
   "homepage": "https://github.com/ductly/ductly-nodejs#readme",
@@ -14,13 +14,20 @@
   },
   "keywords": [
     "ductly",
-    "sdk",
-    "api"
+    "tunnel",
+    "localhost",
+    "https",
+    "ngrok-alternative",
+    "webhooks",
+    "expose"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "ductly": "dist/cli.js"
+  },
   "exports": {
     ".": {
       "import": {
@@ -46,11 +53,21 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint:package": "publint && attw --pack . --profile node16",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "set-version": "node scripts/set-version.mjs"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "optionalDependencies": {
+    "@ductly/native-darwin-arm64": "0.1.0",
+    "@ductly/native-darwin-x64": "0.1.0",
+    "@ductly/native-linux-arm64-gnu": "0.1.0",
+    "@ductly/native-linux-arm64-musl": "0.1.0",
+    "@ductly/native-linux-x64-gnu": "0.1.0",
+    "@ductly/native-linux-x64-musl": "0.1.0",
+    "@ductly/native-win32-x64-msvc": "0.1.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
