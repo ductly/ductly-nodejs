@@ -12,6 +12,12 @@
  * The tunnel runs in a native core (Rust, on its own threads), reconnects by
  * itself and moves to a new conduit without downtime; nothing blocks the
  * event loop.
+ *
+ * @packageDocumentation
+ */
+
+/**
+ * The version of the `ductly` package, kept in step with `package.json`.
  */
 export const VERSION: string = "0.1.0";
 

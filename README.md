@@ -138,6 +138,10 @@ made on another platform, the native package for your platform may be
 missing: `ductly` then throws a `DuctlyError` (kind `native_missing`) that
 says so. Reinstall on the target platform.
 
+## Documentation
+
+The docs site lives in [`docs/`](docs/) and is published on Read the Docs. See [`docs/contributing.md`](docs/contributing.md#working-on-these-docs) to build it locally.
+
 ## Development
 
 ```bash
