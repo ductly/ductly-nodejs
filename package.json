@@ -1,7 +1,7 @@
 {
   "name": "ductly",
-  "version": "0.0.0",
-  "description": "Official Node.js SDK for Ductly",
+  "version": "0.1.0",
+  "description": "Serve a local app on a public HTTPS URL with Ductly, from Node.js",
   "license": "MIT",
   "author": "Ductly.io",
   "homepage": "https://github.com/ductly/ductly-nodejs#readme",
@@ -14,13 +14,20 @@
   },
   "keywords": [
     "ductly",
-    "sdk",
-    "api"
+    "tunnel",
+    "localhost",
+    "https",
+    "ngrok-alternative",
+    "webhooks",
+    "expose"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "ductly": "dist/cli.js"
+  },
   "exports": {
     ".": {
       "import": {
@@ -47,6 +54,8 @@
     "test": "vitest run",
     "lint:package": "publint && attw --pack . --profile node16",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "set-version": "node scripts/set-version.mjs",
+    "pin-native": "node scripts/pin-native.mjs",
     "docs:api": "typedoc",
     "docs:build": "npm run docs:api && .venv/bin/sphinx-build -W --keep-going -b html docs docs/_build/html"
   },

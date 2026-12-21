@@ -31,6 +31,25 @@ jobs:
             exit 1
           fi
 
+      # The native core and CLI ship as @ductly/native-<platform> packages,
+      # published from the Ductly monorepo (tag ductly-node-v<version>) before
+      # this release. Pin them at this version (not committed: see
+      # scripts/pin-native.mjs) and check they are all on npm: publishing
+      # ductly without them would install nothing that runs.
+      - name: Pin the native packages and check they are published
+        run: |
+          npm run --silent pin-native > "$RUNNER_TEMP/native-packages.txt"
+          missing=0
+          while read -r spec; do
+            if npm view "$spec" version >/dev/null 2>&1; then
+              echo "ok: $spec"
+            else
+              echo "::error::$spec is not on npm: publish it first (tag ductly-node-v<version> in the Ductly monorepo)"
+              missing=1
+            fi
+          done < "$RUNNER_TEMP/native-packages.txt"
+          exit $missing
+
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

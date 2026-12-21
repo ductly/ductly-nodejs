@@ -17,7 +17,7 @@ source_suffix = {".md": "markdown"}
 exclude_patterns = ["_build", "requirements.txt"]
 
 myst_enable_extensions = ["colon_fence", "deflist"]
-myst_heading_anchors = 3
+myst_heading_anchors = 6
 
 html_theme = "furo"
 html_title = f"Ductly Node.js SDK {release}"
