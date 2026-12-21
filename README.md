@@ -9,6 +9,10 @@ npm install ductly
 
 Requires Node.js 22 or later. Ships both ESM and CommonJS builds with TypeScript types.
 
+## Documentation
+
+The docs site lives in [`docs/`](docs/) and is published on Read the Docs. See [`docs/contributing.md`](docs/contributing.md#working-on-these-docs) to build it locally.
+
 ## Development
 
 ```bash
